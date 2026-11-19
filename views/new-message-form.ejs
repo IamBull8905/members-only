@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Message</title>
+</head>
+<body>
+    <h1>Create new message</h1>
+    <%- include("partials/errors.ejs") %>
+    <form action="/message/new" method="POST">
+        <label for="messageTitle">Title:</label>
+        <input type="text" id="messageTitle" name="messageTitle" value="<%=locals.messageTitle || '' %>" required>
+        <label for="messageText">Message:</label>
+        <textarea id="messageText" name="messageText" rows="5" cols="10" minlength="2" required><%=locals.messageText || '' %></textarea>
+        <button type="submit">Create New Message</button>
+    </form>
+</body>
+</html>

@@ -15,7 +15,7 @@ const SQL = `CREATE TABLE IF NOT EXISTS Users (
 CREATE TABLE IF NOT EXISTS Messages (
     id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
     title VARCHAR(50),
-    created_at TIMESTAMPTZ,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
     message_text TEXT,
     author_id INTEGER REFERENCES Users(id)
 );`;
@@ -38,6 +38,15 @@ async function insertCredentialsIntoDb(
   return result.rows[0];
 }
 
+async function insertMessageIntoDb(title, messageText, authorId) {
+  await pgPool.query(
+    `
+    INSERT INTO Messages (title, message_text, author_id)
+    VALUES ($1, $2, $3)`,
+    [title, messageText, authorId],
+  );
+}
+
 async function updateMembershipStatusInDb(userId) {
   await pgPool.query(
     `
@@ -49,4 +58,9 @@ async function updateMembershipStatusInDb(userId) {
   );
 }
 
-module.exports = { pgPool, insertCredentialsIntoDb, updateMembershipStatusInDb };
+module.exports = {
+  pgPool,
+  insertCredentialsIntoDb,
+  insertMessageIntoDb,
+  updateMembershipStatusInDb,
+};

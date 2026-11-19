@@ -8,6 +8,7 @@ const pgSession = require("connect-pg-simple")(session);
 const { pgPool } = require("./utilities/database");
 const { authRouter } = require("./routers/authRouter");
 const { holdingRouter } = require("./routers/holdingRouter");
+const { messageRouter } = require("./routers/messageRouter");
 require("./utilities/passport");
 
 const app = express();
@@ -38,6 +39,7 @@ app.use((req, res, next) => {
 
 app.use("/auth", authRouter);
 app.use("/holding", holdingRouter);
+app.use("/message", messageRouter);
 app.get("/", (req, res) => {
   res.send("Renders homepage - wip");
 });
