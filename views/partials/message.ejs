@@ -1,5 +1,6 @@
 <div class="message-contents">
-    <p>Message text: <%=locals.message %></p>
-    <p>Date sent: <%=locals.dateSent || "Become a member" %></p>
-    <p>Author: <%=locals.author || "Become a member" %></p>
+    <h1>Message title: <%=message.title %></h1>
+    <p>Message text: <%=message.message_text %></p>
+    <p>Date sent: <%=message.date_sent || "Become a member" %></p>
+    <p>Author: <%=message.author || "Become a member" %></p>
 </div>

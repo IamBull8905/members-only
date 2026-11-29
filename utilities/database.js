@@ -58,9 +58,31 @@ async function updateMembershipStatusInDb(userId) {
   );
 }
 
+async function getMessagesBasedOnStatus(membershipStatus) {
+  if (membershipStatus === false) {
+    const result = await pgPool.query(
+      `
+      SELECT title, message_text
+      FROM messages;
+      `,
+    );
+    return result;
+  } else {
+    const result = await pgPool.query(
+      `
+      SELECT title, to_char(created_at, 'DD/MM/YY HH24:MI TZ') AS date_sent, message_text, users.first_name AS author
+      FROM messages
+      INNER JOIN users ON messages.author_id = users.id;
+      `,
+    );
+    return result;
+  }
+}
+
 module.exports = {
   pgPool,
   insertCredentialsIntoDb,
   insertMessageIntoDb,
   updateMembershipStatusInDb,
+  getMessagesBasedOnStatus,
 };

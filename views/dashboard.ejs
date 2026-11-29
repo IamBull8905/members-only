@@ -15,7 +15,11 @@
       </ul>
     </header>
     <main>
-        <%- include("./partials/message.ejs") %>
+      <div class="messages-container">
+        <% messages.forEach((message) => { %>
+          <%- include("./partials/message.ejs", {message: message}) %>
+       <% }); %>
+      </div>
     </main>
   </body>
 </html>

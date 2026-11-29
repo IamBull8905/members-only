@@ -1,5 +1,8 @@
 const { body, validationResult, matchedData } = require("express-validator");
-const { insertMessageIntoDb } = require("../utilities/database");
+const {
+  insertMessageIntoDb,
+  getMessagesBasedOnStatus,
+} = require("../utilities/database");
 
 const messageChecks = [
   body("messageTitle")
@@ -32,4 +35,15 @@ const createMessage = [
   },
 ];
 
-module.exports = { createMessage };
+async function showMessages(req, res) {
+  let messages = null;
+  if (req.user.membership_status === "Member") {
+    messages = await getMessagesBasedOnStatus(true);
+  } else {
+    messages = await getMessagesBasedOnStatus(false);
+  }
+  console.log(messages.rows);
+  res.render("dashboard", { messages: messages.rows });
+}
+
+module.exports = { createMessage, showMessages };
