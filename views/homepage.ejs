@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homepage</title>
+</head>
+<body>
+    <header>
+        <ul>
+            <a href="/auth/login">Login</a>
+            <a href="/auth/sign-up">Sign Up</a>
+        </ul>
+    </header>
+    <main>
+        <div class="homepage-messages-container">
+        <% messages.forEach((message) => { %>
+          <%- include("./partials/message.ejs", {message: message}) %>
+          <% }); %>
+        </div>
+    </main>
+</body>
+</html>

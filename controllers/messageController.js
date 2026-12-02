@@ -36,7 +36,7 @@ const createMessage = [
   },
 ];
 
-async function showMessages(req, res) {
+async function showMessagesToDashboard(req, res) {
   let messages = null;
   const deleteAccess = true ? req.user.admin_status === true : false;
   if (req.user.membership_status === "Member") {
@@ -50,10 +50,18 @@ async function showMessages(req, res) {
   });
 }
 
+async function showMessagesToHomepage(req, res) {
+  let messages = getMessagesBasedOnStatus(false);
+  res.render("homepage", {
+    messages: (await messages).rows,
+    deleteAppear: false,
+  });
+}
+
 async function deleteSpecificMessage(req, res) {
   const idToDelete = req.params.messageId;
   await deleteSpecificMessageFromDb(idToDelete);
   res.redirect("/holding/protected-dashboard");
 }
 
-module.exports = { createMessage, showMessages, deleteSpecificMessage };
+module.exports = { createMessage, showMessagesToDashboard, showMessagesToHomepage, deleteSpecificMessage };

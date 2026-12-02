@@ -1,10 +1,10 @@
 const { Router } = require("express");
 const { isAuth } = require("../controllers/authController");
 const { updateMembership, updateAdminStatus } = require("../controllers/memberController");
-const { showMessages } = require("../controllers/messageController");
+const { showMessagesToDashboard } = require("../controllers/messageController");
 const holdingRouter = Router();
 
-holdingRouter.get("/protected-dashboard", isAuth, showMessages);
+holdingRouter.get("/protected-dashboard", isAuth, showMessagesToDashboard);
 
 holdingRouter.get("/membership-portal", isAuth, (req, res) => {
   if (req.user.membership_status === "Member") {

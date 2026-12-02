@@ -9,6 +9,7 @@ const { pgPool } = require("./utilities/database");
 const { authRouter } = require("./routers/authRouter");
 const { holdingRouter } = require("./routers/holdingRouter");
 const { messageRouter } = require("./routers/messageRouter");
+const { showMessagesToHomepage } = require("./controllers/messageController");
 require("./utilities/passport");
 
 const app = express();
@@ -32,16 +33,20 @@ app.use(
 );
 app.use(passport.session());
 app.use((req, res, next) => {
-    // console.log(req.session);
-    // console.log(req.user);
-    next();
+  // console.log(req.session);
+  // console.log(req.user);
+  next();
 });
 
 app.use("/auth", authRouter);
 app.use("/holding", holdingRouter);
 app.use("/message", messageRouter);
 app.get("/", (req, res) => {
-  res.send("Renders homepage - wip");
+  if (req.isAuthenticated()) {
+    res.redirect("/holding/protected-dashboard");
+  } else {
+    showMessagesToHomepage(req, res);
+  }
 });
 
 const PORT = process.env.PORT || 3000;

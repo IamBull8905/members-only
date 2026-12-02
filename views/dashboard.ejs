@@ -16,7 +16,7 @@
       </ul>
     </header>
     <main>
-      <div class="messages-container"> 
+      <div class="messages-container">
         <% messages.forEach((message) => { %>
           <%- include("./partials/message.ejs", {message: message}) %>
           <% if (locals.deleteAppear === true) { %>
