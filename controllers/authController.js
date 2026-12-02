@@ -11,6 +11,14 @@ function isAuth(req, res, next) {
   }
 }
 
+function isAdmin(req, res, next) {
+  if (req.user.admin_status === true) {
+    next();
+  } else {
+    res.status(403).send("You are not permitted to alter content.");
+  }
+}
+
 const userValidationChecks = [
   body("firstName")
     .trim()
@@ -92,7 +100,6 @@ const insertCredentials = [
         }
       });
     } catch (error) {
-      console.log(error);
       res.send(`Error found ${error}. Try again later.`);
     }
   },
@@ -115,4 +122,4 @@ const loginUser = [
     })(req, res, next);
   },
 ];
-module.exports = { insertCredentials, isAuth, loginUser };
+module.exports = { insertCredentials, isAuth, isAdmin, loginUser };

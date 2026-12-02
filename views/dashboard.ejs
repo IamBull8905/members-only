@@ -11,13 +11,19 @@
         <a href="/message/new">Create new message</a>
         <a href="">My messages</a>
         <a href="/holding/membership-portal">Join the club</a>
+        <a href="/holding/admin-panel">Become an admin</a>
         <a href="/auth/logout">Logout</a>
       </ul>
     </header>
     <main>
-      <div class="messages-container">
+      <div class="messages-container"> 
         <% messages.forEach((message) => { %>
           <%- include("./partials/message.ejs", {message: message}) %>
+          <% if (locals.deleteAppear === true) { %>
+            <form action="/message/<%=message.id%>/delete" method="POST">
+              <button class="delete-message">Delete Message</button>
+            </form>
+          <% } %>
        <% }); %>
       </div>
     </main>

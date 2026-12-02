@@ -1,6 +1,6 @@
 const { Router } = require("express");
 const { isAuth } = require("../controllers/authController");
-const { updateMembership } = require("../controllers/memberController");
+const { updateMembership, updateAdminStatus } = require("../controllers/memberController");
 const { showMessages } = require("../controllers/messageController");
 const holdingRouter = Router();
 
@@ -15,5 +15,15 @@ holdingRouter.get("/membership-portal", isAuth, (req, res) => {
 });
 
 holdingRouter.post("/membership-portal", isAuth, updateMembership);
+
+holdingRouter.get("/admin-panel", isAuth, (req, res) => {
+  if (req.user.admin === true) {
+    res.send("You are already an admin!");
+  } else {
+    res.render("become-admin-form");
+  }
+});
+
+holdingRouter.post("/admin-panel", isAuth, updateAdminStatus);
 
 module.exports = { holdingRouter };

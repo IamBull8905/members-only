@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+</head>
+<body>
+    <%- include("partials/errors.ejs") %>
+    <div class="admin-container">
+        <form action="/holding/admin-panel" method="POST">
+            <label for="adminPassword">Enter the secret password:</label>
+            <input id="adminPassword" name="adminPassword" type="password" required>
+            <button type="submit">Become an admin!</button>
+        </form>
+    </div>
+</body>
+</html>

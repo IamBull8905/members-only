@@ -2,6 +2,7 @@ const { body, validationResult, matchedData } = require("express-validator");
 const {
   insertMessageIntoDb,
   getMessagesBasedOnStatus,
+  deleteSpecificMessageFromDb,
 } = require("../utilities/database");
 
 const messageChecks = [
@@ -37,13 +38,22 @@ const createMessage = [
 
 async function showMessages(req, res) {
   let messages = null;
+  const deleteAccess = true ? req.user.admin_status === true : false;
   if (req.user.membership_status === "Member") {
     messages = await getMessagesBasedOnStatus(true);
   } else {
     messages = await getMessagesBasedOnStatus(false);
   }
-  console.log(messages.rows);
-  res.render("dashboard", { messages: messages.rows });
+  res.render("dashboard", {
+    messages: messages.rows,
+    deleteAppear: deleteAccess,
+  });
 }
 
-module.exports = { createMessage, showMessages };
+async function deleteSpecificMessage(req, res) {
+  const idToDelete = req.params.messageId;
+  await deleteSpecificMessageFromDb(idToDelete);
+  res.redirect("/holding/protected-dashboard");
+}
+
+module.exports = { createMessage, showMessages, deleteSpecificMessage };
