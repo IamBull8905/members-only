@@ -3,14 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/styles.css">
     <title>Homepage</title>
 </head>
 <body>
-    <header>
-        <ul>
-            <a href="/auth/login">Login</a>
-            <a href="/auth/sign-up">Sign Up</a>
-        </ul>
+    <header class="homepage-header">
+        <nav class="homepage-nav">
+            <a href="/" class="homepage-logo">Santa's Messages</a>
+            <div class="homepage-nav-links">
+                <a href="/auth/login" class="login">Login</a>
+                <a href="/auth/sign-up" class="sign-up">Sign Up</a>
+            </div>
+        </nav>
     </header>
     <main>
         <div class="homepage-messages-container">

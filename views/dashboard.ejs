@@ -3,28 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/styles.css">
     <title>Main Dashboard</title>
   </head>
   <body>
-    <header>
-      <ul>
-        <a href="/message/new">Create new message</a>
-        <a href="">My messages</a>
-        <a href="/holding/membership-portal">Join the club</a>
-        <a href="/holding/admin-panel">Become an admin</a>
-        <a href="/auth/logout">Logout</a>
-      </ul>
+    <header class="homepage-header">
+      <nav class="homepage-nav">
+        <a href="/" class="homepage-logo">Santa's Messages</a>
+        <div class="homepage-nav-links">
+          <a href="/message/new">Create new message</a>
+          <a href="/holding/membership-portal">Join the club</a>
+          <a href="/holding/admin-panel">Become an admin</a>
+          <a href="/auth/logout" id="logout">Logout</a>
+        </div>
+      </nav>
     </header>
     <main>
-      <div class="messages-container">
-        <% messages.forEach((message) => { %>
-          <%- include("./partials/message.ejs", {message: message}) %>
-          <% if (locals.deleteAppear === true) { %>
-            <form action="/message/<%=message.id%>/delete" method="POST">
-              <button class="delete-message">Delete Message</button>
-            </form>
-          <% } %>
-       <% }); %>
+      <div class="homepage-messages-container">
+        <div class="homepage-message">
+          <% messages.forEach((message) => { %>
+            <%- include("./partials/message.ejs", {message: message}) %>
+            <% if (locals.deleteAppear === true) { %>
+              <form id="delete-form" action="/message/<%=message.id%>/delete" method="POST">
+                <button class="delete-message">Delete Message</button>
+              </form>
+            <% } %>
+          <% }); %>
+        </div>
       </div>
     </main>
   </body>
