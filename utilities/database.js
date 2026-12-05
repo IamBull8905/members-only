@@ -18,6 +18,10 @@ CREATE TABLE IF NOT EXISTS Messages (
     message_text TEXT,
     author_id INTEGER REFERENCES Users(id)
 );`;
+console.log(
+  "Database URL exists:",
+  !!process.env.INTERNAL_DATABASE_URL
+);
 
 const pgPool = new Pool({
   connectionString: process.env.INTERNAL_DATABASE_URL,
