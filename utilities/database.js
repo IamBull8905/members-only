@@ -1,6 +1,5 @@
-const { Pool } = require("pg");
-const { loadEnvFile } = require("node:process");
-loadEnvFile();
+#! /usr/bin/env node
+const { Pool, Client } = require("pg");
 
 const SQL = `CREATE TABLE IF NOT EXISTS Users (
    id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
@@ -21,8 +20,22 @@ CREATE TABLE IF NOT EXISTS Messages (
 );`;
 
 const pgPool = new Pool({
-  connectionString: process.env.LOCAL_CONNECTION_STRING,
+  connectionString: process.env.INTERNAL_DATABASE_URL,
 });
+
+//seed once
+// async function main() {
+//   console.log("seeding...");
+//   const client = new Client({
+//     connectionString: process.env.EXTERNAL_DATABASE_URL,
+//   });
+//   await client.connect();
+//   await client.query(SQL);
+//   await client.end();
+//   console.log("done");
+// }
+
+// main();
 
 async function insertCredentialsIntoDb(
   firstName,

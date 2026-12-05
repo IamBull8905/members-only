@@ -3,8 +3,6 @@ const {
   updateMembershipStatusInDb,
   updateAdminStatusInDb,
 } = require("../utilities/database");
-const { loadEnvFile } = require("node:process");
-loadEnvFile();
 
 const submittedPasswordChecks = (fieldToCheck) => [
   body(fieldToCheck)
