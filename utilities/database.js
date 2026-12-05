@@ -1,6 +1,4 @@
 const { Pool, Client } = require("pg");
-const path = require("path");
-process.loadEnvFile(path.resolve(__dirname, "../.env"));
 
 const pgPool = new Pool({
   connectionString: process.env.INTERNAL_DATABASE_URL,

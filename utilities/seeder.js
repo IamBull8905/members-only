@@ -1,6 +1,4 @@
 const { Pool, Client } = require("pg");
-const path = require("path");
-process.loadEnvFile(path.resolve(__dirname, "../.env"));
 
 const SQL = `CREATE TABLE IF NOT EXISTS Users (
    id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
